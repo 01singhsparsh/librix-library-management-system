@@ -1,0 +1,80 @@
+@startuml
+' LIBRIX – Use Case Diagram (generated from the same model as the SVG/PNG)
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor Student
+actor Librarian
+actor Administrator
+
+rectangle "LIBRIX Library Management System" {
+  usecase "Login" as UC_login
+  usecase "Search Books" as UC_search
+  usecase "Register" as UC_register
+  usecase "View Book Details" as UC_details
+  usecase "Check Availability" as UC_availability
+  usecase "Borrow Book" as UC_borrow
+  usecase "Reserve Book" as UC_reserve
+  usecase "View Borrowing History" as UC_history
+  usecase "View Due Dates" as UC_due
+  usecase "View Fines" as UC_fines
+  usecase "Receive Notifications" as UC_notifications
+  usecase "Update Profile" as UC_profile
+  usecase "Add Book" as UC_addbook
+  usecase "Update Book" as UC_updatebook
+  usecase "Delete Book" as UC_deletebook
+  usecase "Issue Book" as UC_issue
+  usecase "Manage Reservations" as UC_managereservations
+  usecase "View Transactions" as UC_transactions
+  usecase "Accept Book Return" as UC_return
+  usecase "Calculate Fine" as UC_calcfine
+  usecase "Manage Users" as UC_manageusers
+  usecase "Manage Librarians" as UC_managelibrarians
+  usecase "Manage Books" as UC_managebooks
+  usecase "Manage Categories" as UC_managecategories
+  usecase "Manage Fine Rules" as UC_finerules
+  usecase "Generate Reports" as UC_reports
+  usecase "View Analytics" as UC_analytics
+  usecase "View Audit Logs" as UC_audit
+}
+
+Student --> UC_login
+Librarian --> UC_login
+Student --> UC_search
+Librarian --> UC_search
+Student --> UC_register
+Student --> UC_details
+Student --> UC_availability
+Student --> UC_borrow
+Student --> UC_reserve
+Student --> UC_history
+Student --> UC_due
+Student --> UC_fines
+Student --> UC_notifications
+Student --> UC_profile
+Librarian --> UC_addbook
+Librarian --> UC_updatebook
+Librarian --> UC_deletebook
+Librarian --> UC_issue
+Librarian --> UC_managereservations
+Librarian --> UC_transactions
+Librarian --> UC_return
+Librarian --> UC_calcfine
+Administrator --> UC_manageusers
+Administrator --> UC_managelibrarians
+Administrator --> UC_managebooks
+Administrator --> UC_managecategories
+Administrator --> UC_finerules
+Administrator --> UC_reports
+Administrator --> UC_analytics
+Administrator --> UC_audit
+
+' Actor generalisation: an Administrator can do everything a Librarian can
+Administrator --|> Librarian
+
+UC_borrow ..> UC_availability : <<include>>
+UC_return ..> UC_calcfine : <<include>>
+UC_reserve ..> UC_borrow : <<extend>>
+note on link : [no copy available]
+@enduml
