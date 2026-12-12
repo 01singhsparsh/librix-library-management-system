@@ -36,7 +36,7 @@ React + TypeScript + Tailwind frontend · Supabase (PostgreSQL, Auth, Row Level 
 6. Deploy `dist/` to Vercel (a `vercel.json` SPA rewrite is included) and set the same two environment variables.
 
 ## Scripts
-`npm run dev` · `npm run build` (typecheck + bundle) · `npm run typecheck` · `npm run preview`
+`npm run dev` · `npm run build` (typecheck + bundle) · `npm run typecheck` · `npm run preview` 
 
 ## Known limitations
 See `docs/EVALUATION.md` §10. In short: no payment gateway (payments are recorded manually); no scheduled job for due-soon
